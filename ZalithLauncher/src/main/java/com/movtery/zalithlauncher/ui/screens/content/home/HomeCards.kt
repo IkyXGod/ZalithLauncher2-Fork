@@ -44,14 +44,10 @@ import com.movtery.zalithlauncher.ui.screens.content.home.version.VersionCardCon
 /** 系统卡片（不可变更），由启动器自行提供并绘制在网格之外 */
 class SystemCard(val id: String, val content: @Composable () -> Unit)
 
-/**
- * 用户卡片图标的圆角
- */
-val CardIconShape = RoundedCornerShape(percent = 28)
+/** 用户卡片图标的圆角 */
+val CardIconShape = RoundedCornerShape(percent = 32)
 
-/**
- * 主页卡片注册表
- */
+/** 主页卡片注册表 */
 object HomeCards {
     /** 版本卡片的类型 id */
     const val VERSION_CARD_TYPE_ID = "version_card"
@@ -61,7 +57,7 @@ object HomeCards {
 
     private val versionCardType = CardType(
         typeId = VERSION_CARD_TYPE_ID,
-        defaultSpan = IntOffset(10, 6),
+        defaultSpan = IntOffset(12, 7),
         limits = CardLimits(
             minWidth = 10,
             minHeight = 4,
@@ -75,7 +71,7 @@ object HomeCards {
     /** 服务器卡片类型 */
     private val serverCardType = CardType(
         typeId = SERVER_CARD_TYPE_ID,
-        defaultSpan = IntOffset(10, 6),
+        defaultSpan = IntOffset(12, 7),
         limits = CardLimits(
             minWidth = 10,
             minHeight = 4,
@@ -102,16 +98,14 @@ object HomeCards {
         }
     }
 
-    /**
-     * debug版本关不掉的警告，防止有人把测试版当正式版用 XD
-     */
+    /** debug版本关不掉的警告，防止有人把测试版当正式版用 XD */
     private fun debugWarningCard() = SystemCard(id = "system_debug_warning") {
         BackgroundCard(
             modifier = Modifier.fillMaxWidth(),
             shape = MaterialTheme.shapes.extraLarge
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
